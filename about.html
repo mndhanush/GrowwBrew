@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" dir="ltr" class="scroll-smooth w-full overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="GrowwRides - Learn about our story, mission, and commitment to sustainable campervan travel.">
+    <title>GrowwRides | About Us</title>
+    <link rel="icon" type="image/jpeg" href="Images/growwpark_logo.jpg">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#0F766E',   // Deep Emerald Green
+                        secondary: '#FB923C', // Sunset Orange (Accent/CTA)
+                        mint: '#99F6E4',      // Soft Mint Green
+                        base: '#0F172A',      // Charcoal Black
+                        cream: '#F4FBF9',     // Minty Off-White
+                        warmgray: '#99F6E4',  
+                        charcoal: '#0F172A',  
+                        'card-dark': '#064E3B'
+                    },
+                    animation: {
+                        'fadeInUp': 'fadeInUp 0.8s ease-out',
+                        'slow-zoom': 'slowZoom 20s infinite alternate linear',
+                        'bounce-slow': 'bounce 3s infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            'from': { opacity: '0', transform: 'translateY(20px)' },
+                            'to': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        slowZoom: {
+                            'from': { transform: 'scale(1)' },
+                            'to': { transform: 'scale(1.15)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        :root {
+            --primary-color: #0F766E; 
+            --secondary-color: #FB923C; 
+            --bg-color: #F8FAF9; 
+            --bg-alt: #EBF4F1; 
+            --card-bg: #FFFFFF;    
+            --text-main: #334155; 
+            --text-heading: #0F172A; 
+            --navbar-bg: #0F766E; 
+            --border-color: #99F6E4; 
+        }
+        
+        [data-theme="dark"] {
+            --primary-color: #0F172A;   
+            --secondary-color: #FB923C; 
+            --bg-color: #0F172A; 
+            --bg-alt: #1E293B; 
+            --card-bg: #064E3B; 
+            --text-main: #CBD5E1; 
+            --text-heading: #F8FAF9; 
+            --navbar-bg: #0F172A;
+            --border-color: #0F766E;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html, body { 
+            overflow-x: hidden !important; 
+            width: 100%; 
+            max-width: 100vw;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        h1, h2, h3, h4, h5, h6 { color: var(--text-heading) !important; }
+        p, label, span, li { color: var(--text-main); }
+        
+        .bg-theme-main { background-color: var(--bg-color); }
+        .bg-theme-alt { background-color: var(--bg-alt); }
+        .bg-card-theme { background-color: var(--card-bg); }
+        
+        .text-heading-theme { color: var(--text-heading) !important; }
+        .text-body-theme { color: var(--text-main) !important; }
+        .border-theme { border-color: var(--border-color); }
+        
+        .bg-primary { background-color: var(--primary-color) !important; color: #F4FBF9 !important; } 
+        .bg-secondary { background-color: var(--secondary-color) !important; color: #F4FBF9 !important; }
+
+        /* Navbar Styles */
+        .navbar-container {
+            background-color: var(--navbar-bg);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: background-color 0.3s ease;
+            height: 70px; /* Standard navbar size */
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-link {
+            color: #F4FBF9 !important; 
+            padding: 8px 8px; 
+            transition: all 0.3s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-weight: 500;
+            white-space: nowrap;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+        
+        .nav-link:hover { color: var(--secondary-color) !important; }
+        .nav-link.active { color: var(--secondary-color) !important; font-weight: 600; }
+        
+        /* Dropdowns */
+        .dropdown { position: relative; }
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--navbar-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            min-width: 200px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        #dashboard-dropdown .dropdown-menu { left: auto; right: 0; }
+
+        .dropdown:hover .dropdown-menu, .dropdown.active .dropdown-menu {
+            opacity: 1; visibility: visible; transform: translateY(0);
+        }
+        .dropdown-item {
+            display: block; padding: 12px 20px; color: #F4FBF9 !important;
+            transition: all 0.3s ease; border-bottom: 1px solid rgba(255, 255, 255, 0.05); font-size: 0.9rem;
+        }
+        .dropdown-item:hover { background-color: rgba(251, 146, 60, 0.1); color: var(--secondary-color) !important; padding-left: 25px; }
+        .dropdown-arrow { font-size: 0.7rem; transition: transform 0.3s ease; color: inherit; }
+        .dropdown:hover .dropdown-arrow { transform: rotate(180deg); }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            transform: translateX(-100%); transition: transform 0.3s ease;
+            background-color: var(--navbar-bg); color: #F4FBF9; 
+        }
+        .mobile-menu.active { transform: translateX(0); }
+        
+        .mobile-dropdown-content {
+            max-height: 0; overflow: hidden; transition: max-height 0.3s ease;
+            padding-left: 20px; background-color: rgba(255,255,255,0.05); border-radius: 8px;
+        }
+        .mobile-dropdown-content a { color: #99F6E4; } 
+        .mobile-dropdown-content a:hover { color: var(--secondary-color); }
+        .mobile-dropdown-content.active { max-height: 500px; margin: 5px 0; }
+        
+        @media (max-width: 1279px) {
+            .desktop-nav, .navbar-right-desktop { display: none !important; }
+            .mobile-menu-button { display: flex !important; }
+        }
+        @media (min-width: 1280px) {
+            .desktop-nav, .navbar-right-desktop { display: flex !important; }
+            .mobile-menu-button { display: none !important; }
+        }
+
+
+        /* Specific Overrides for Image Text */
+        .text-overlay { color: #FFFFFF !important; }
+        .text-overlay-muted { color: rgba(255, 255, 255, 0.9) !important; }
+    </style>
+</head>
+<body class="w-full overflow-x-hidden m-0 p-0 antialiased">
+
+    <div class="relative w-full max-w-full overflow-x-hidden flex flex-col min-h-screen">
+        
+        <nav id="navbar" class="navbar-container fixed top-0 inset-x-0 z-[1000]">
+            <div class="container mx-auto px-4 w-full">
+                <div class="flex items-center justify-between">
+                    
+                    <a href="index.html" class="flex items-center gap-3 no-underline transition-transform duration-300 hover:scale-105 group">
+                        <div class="relative w-10 h-10 bg-white rounded-lg flex items-center justify-center shrink-0 shadow-lg border-2 border-secondary overflow-hidden">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="transform group-hover:scale-110 transition-transform duration-300">
+                                <path d="M3 21L12 4L21 21" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M8 14L12 8L16 14" fill="#FB923C" fill-opacity="0.8"/>
+                                <circle cx="12" cy="18" r="1.5" fill="#0F766E"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-xl md:text-2xl font-black text-white tracking-tight">Groww<span class="text-secondary">Rides</span></div>
+                        </div>
+                    </a>
+                    
+                    <div class="desktop-nav items-center space-x-0 xl:space-x-1 hidden xl:flex">
+                        <div class="dropdown" id="home-dropdown">
+                            <div class="nav-link" onclick="toggleDesktopDropdown('home-dropdown')">
+                                Home <i class="fas fa-chevron-down dropdown-arrow"></i>
+                            </div>
+                            <div class="dropdown-menu">
+                                <a href="index.html" class="dropdown-item">Home 1 </a>
+                                <a href="home-2.html" class="dropdown-item">Home 2 </a>
+                            </div>
+                        </div>
+                        <a href="about.html" class="nav-link active">About</a>
+                        <a href="roadtrips.html" class="nav-link">RoadTrips</a>
+                        <a href="blog.html" class="nav-link">Blog</a>
+                        <a href="pricing.html" class="nav-link">Pricing</a>
+                        <a href="faq.html" class="nav-link">FAQ</a>
+                        <a href="contact.html" class="nav-link">Contact</a>
+
+                        <div class="dropdown" id="dashboard-dropdown">
+                            <div class="nav-link" onclick="toggleDesktopDropdown('dashboard-dropdown')">
+                                Dashboard <i class="fas fa-chevron-down dropdown-arrow"></i>
+                            </div>
+                            <div class="dropdown-menu">
+                                <a href="user-dashboard.html" class="dropdown-item">User</a>
+                                <a href="admin-dashboard.html" class="dropdown-item">Admin</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="navbar-right-desktop flex items-center gap-2 lg:gap-3 shrink-0">
+                        <button class="w-10 h-10 bg-white text-primary rounded-lg flex items-center justify-center transition-all duration-300 hover:bg-secondary hover:text-white shrink-0 border-0 cursor-pointer shadow-md" id="desktop-theme-toggle-btn" title="Toggle Dark Mode">
+                            <i class="fas fa-circle-half-stroke" id="desktop-theme-icon"></i>
+                        </button>
+                        <button class="w-10 h-10 bg-white text-primary rounded-lg flex items-center justify-center transition-all duration-300 hover:bg-secondary hover:text-white shrink-0 border-0 cursor-pointer shadow-md" id="desktop-rtl-toggle-btn" title="Toggle RTL">
+                            <i class="fas fa-right-left"></i>
+                        </button>
+                        <a href="login.html" class="bg-secondary text-white px-5 py-2.5 rounded-lg font-bold text-sm transition-all hover:bg-white hover:text-primary shadow-lg hover:shadow-xl flex items-center gap-2 shrink-0">
+                            <i class="fas fa-user"></i> Login
+                        </a>
+                    </div>
+                    
+                    <button id="mobile-menu-btn" class="hidden text-white cursor-pointer bg-transparent border-0 mobile-menu-button items-center justify-center h-10 w-10 group relative hover:text-secondary transition-colors">
+                        <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        
+        <div id="mobile-menu" class="mobile-menu fixed inset-0 z-[9999] overflow-y-auto">
+            <div class="p-4 sm:p-6">
+                <div class="flex flex-wrap justify-between items-center mb-8 gap-3">
+                    <a href="index.html" class="flex items-center gap-2">
+                        <div class="relative w-10 h-10 bg-white rounded-lg flex items-center justify-center shrink-0 shadow-lg border-2 border-secondary overflow-hidden">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 21L12 4L21 21" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M8 14L12 8L16 14" fill="#FB923C" fill-opacity="0.8"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-lg md:text-2xl font-black text-white tracking-tight">Groww<span class="text-secondary">Rides</span></div>
+                        </div>
+                    </a>
+                    
+                    <div class="flex items-center bg-[#0F766E] rounded-lg px-2 py-1 shadow-md border border-white/10">
+                        <button id="mobile-theme-toggle" class="w-9 h-9 sm:w-10 sm:h-10 text-white flex items-center justify-center text-base sm:text-lg transition-all hover:text-secondary border-0 cursor-pointer bg-transparent">
+                            <i class="fas fa-circle-half-stroke" id="mobile-theme-icon"></i>
+                        </button>
+                        <button id="mobile-rtl-toggle" class="w-9 h-9 sm:w-10 sm:h-10 text-white flex items-center justify-center text-base sm:text-lg transition-all hover:text-secondary border-0 cursor-pointer bg-transparent">
+                            <i class="fas fa-right-left"></i>
+                        </button>
+                        <button id="close-mobile-menu" class="w-9 h-9 sm:w-10 sm:h-10 text-white flex items-center justify-center text-xl sm:text-2xl transition-transform active:scale-90 border-0 cursor-pointer bg-transparent hover:text-secondary">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="space-y-1">
+                    <div>
+                        <button id="mobile-home-btn" class="flex items-center justify-between w-full font-medium text-white text-lg py-3 px-2 no-underline cursor-pointer border-0 bg-transparent hover:text-secondary transition-colors" onclick="toggleMobileDropdown('home-mobile')">
+                            Home
+                            <i class="fas fa-chevron-down dropdown-arrow text-warmgray"></i>
+                        </button>
+                        <div id="home-mobile" class="mobile-dropdown-content">
+                            <a href="index.html" class="block py-2.5 transition-all duration-300 text-white hover:text-secondary">Home 1</a>
+                            <a href="home-2.html" class="block py-2.5 transition-all duration-300 text-white hover:text-secondary">Home 2</a>
+                        </div>
+                    </div>
+                    
+                    <a href="about.html" class="flex items-center justify-between w-full text-secondary font-bold text-lg py-3 px-2 no-underline border-b border-white/10">About</a>
+                    
+                    <a href="roadtrips.html" class="flex items-center justify-between w-full text-white text-lg font-medium py-3 px-2 no-underline border-b border-white/10 hover:text-secondary transition-colors">Road Trips</a>
+                    <a href="blog.html" class="flex items-center justify-between w-full text-white text-lg font-medium py-3 px-2 no-underline border-b border-white/10 hover:text-secondary transition-colors">Blog</a>
+                    <a href="pricing.html" class="flex items-center justify-between w-full text-white text-lg font-medium py-3 px-2 no-underline border-b border-white/10 hover:text-secondary transition-colors">Pricing</a>
+                    <a href="faq.html" class="flex items-center justify-between w-full text-white text-lg font-medium py-3 px-2 no-underline border-b border-white/10 hover:text-secondary transition-colors">FAQ</a>
+                    <a href="contact.html" class="flex items-center justify-between w-full text-white text-lg font-medium py-3 px-2 no-underline border-b border-white/10 hover:text-secondary transition-colors">Contact</a>
+                    
+                    <div class="mt-2">
+                        <button class="flex items-center justify-between w-full text-white text-lg font-medium py-3 px-2 no-underline cursor-pointer border-0 bg-transparent hover:text-secondary transition-colors" onclick="toggleMobileDropdown('dashboard-mobile')">
+                            Dashboard
+                            <i class="fas fa-chevron-down dropdown-arrow text-warmgray"></i>
+                        </button>
+                        <div id="dashboard-mobile" class="mobile-dropdown-content">
+                            <a href="user-dashboard.html" class="block py-2.5 text-white hover:text-secondary">User</a>
+                            <a href="admin-dashboard.html" class="block py-2.5 text-white hover:text-secondary">Admin</a>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 pt-6 border-t border-white/10">
+                        <a href="login.html" class="bg-secondary text-white w-full py-3.5 rounded-xl font-bold text-lg transition-all hover:bg-white hover:text-primary flex items-center justify-center gap-2 shadow-lg">
+                            <i class="fas fa-user"></i> Login
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <main class="w-full flex-grow pt-[70px]">
+            
+            <section class="min-h-screen flex flex-col items-center justify-center relative overflow-hidden bg-black">
+                <div class="absolute inset-0 z-0">
+                    <img src="Images\about.jpg" alt="About Us Hero" class="w-full h-full object-cover opacity-60">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+                </div>
+                <div class="container mx-auto px-4 relative z-10 text-center animate-fadeInUp">
+                    <span class="text-secondary font-black tracking-[0.2em] uppercase mb-3 block text-sm shadow-sm drop-shadow-md">Who We Are</span>
+                    <h1 class="text-4xl md:text-6xl lg:text-7xl font-black text-white mb-4 drop-shadow-lg">
+                        Our Journey
+                    </h1>
+                    <p class="text-lg md:text-xl text-cream max-w-2xl mx-auto font-medium drop-shadow-md">
+                        Pioneering the modern road trip experience since 2018.
+                    </p>
+                </div>
+            </section>
+
+            <section class="py-20 md:py-32 bg-theme-main border-b border-theme">
+                <div class="container mx-auto px-4 max-w-7xl">
+                    <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+                        <div class="lg:w-1/2 w-full">
+                            <span class="text-secondary font-black tracking-widest uppercase mb-4 block text-sm">Our Story</span>
+                            <h2 class="text-3xl md:text-5xl font-black text-heading-theme mb-6">Born from a Desire to <span class="text-primary dark:text-secondary">Wander</span></h2>
+                            <p class="text-body-theme text-lg font-medium leading-relaxed mb-6">
+                                GrowwRides started with a simple problem: renting an RV felt like navigating a maze of hidden fees, outdated vehicles, and confusing insurance policies. We wanted to hit the road, not a wall of paperwork.
+                            </p>
+                            <p class="text-body-theme text-lg font-medium leading-relaxed mb-8">
+                                So, we built the company we wanted to rent from. We combined boutique hotel standards with off-grid capability, creating a fleet of custom-built campervans designed for modern explorers. Today, we've helped thousands of travelers reconnect with nature, without sacrificing comfort.
+                            </p>
+                            <div class="grid grid-cols-2 gap-6">
+                                <div class="border-l-4 border-secondary pl-4">
+                                    <h4 class="text-3xl font-black text-heading-theme mb-1">50k+</h4>
+                                    <p class="text-body-theme font-medium text-sm uppercase tracking-wide">Nights Booked</p>
+                                </div>
+                                <div class="border-l-4 border-primary pl-4">
+                                    <h4 class="text-3xl font-black text-heading-theme mb-1">100%</h4>
+                                    <p class="text-body-theme font-medium text-sm uppercase tracking-wide">Carbon Offset</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:w-1/2 w-full relative">
+                            <div class="absolute -inset-4 bg-secondary/10 dark:bg-secondary/5 rounded-[2.5rem] transform -rotate-3 z-0"></div>
+                            <img src="Images\home1.jpg" alt="GrowwRides Origin" class="relative z-10 rounded-[2rem] shadow-2xl border border-theme w-full h-[400px] md:h-[500px] object-cover">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-20 md:py-32 bg-theme-alt border-b border-theme">
+                <div class="container mx-auto px-4 max-w-7xl">
+                    <div class="grid md:grid-cols-2 gap-10">
+                        <div class="bg-card-theme p-10 md:p-14 rounded-3xl shadow-lg border border-theme relative overflow-hidden group">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full z-0 group-hover:scale-150 transition-transform duration-700"></div>
+                            <div class="relative z-10">
+                                <i class="fas fa-bullseye text-5xl text-primary dark:text-secondary mb-6 block"></i>
+                                <h3 class="text-3xl font-black text-heading-theme mb-4">Our Vision</h3>
+                                <p class="text-body-theme text-lg font-medium leading-relaxed">
+                                    To democratize adventure. We provide seamless, high-quality, and fully equipped vehicle rentals that remove the friction from exploring the great outdoors. We handle the logistics so you can focus on the experience.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="bg-card-theme p-10 md:p-14 rounded-3xl shadow-lg border border-theme relative overflow-hidden group">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-bl-full z-0 group-hover:scale-150 transition-transform duration-700"></div>
+                            <div class="relative z-10">
+                                <i class="fas fa-eye text-5xl text-secondary mb-6 block"></i>
+                                <h3 class="text-3xl font-black text-heading-theme mb-4">Our Mission</h3>
+                                <p class="text-body-theme text-lg font-medium leading-relaxed">
+                                    To become the global standard for eco-conscious road travel, creating a network of sustainable hubs and smart-vehicles that leave no trace while inspiring a deep respect for the natural world.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-20 md:py-32 bg-theme-main border-b border-theme">
+                <div class="container mx-auto px-4 max-w-7xl text-center">
+                    <span class="text-secondary font-black tracking-widest uppercase mb-4 block text-sm">The Lifestyle</span>
+                    <h2 class="text-3xl md:text-5xl font-black text-heading-theme mb-16">Why Travel By Campervan?</h2>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <div class="p-6">
+                            <div class="w-20 h-20 mx-auto bg-theme-alt rounded-2xl flex items-center justify-center text-primary dark:text-secondary text-3xl mb-6 shadow-sm border border-theme transform transition-transform hover:-translate-y-2">
+                                <i class="fas fa-route"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-heading-theme mb-3">Total Freedom</h4>
+                            <p class="text-body-theme font-medium text-sm">No fixed hotel reservations or strict train schedules. Go where the wind takes you.</p>
+                        </div>
+                        <div class="p-6">
+                            <div class="w-20 h-20 mx-auto bg-theme-alt rounded-2xl flex items-center justify-center text-primary dark:text-secondary text-3xl mb-6 shadow-sm border border-theme transform transition-transform hover:-translate-y-2">
+                                <i class="fas fa-tree"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-heading-theme mb-3">Immerse in Nature</h4>
+                            <p class="text-body-theme font-medium text-sm">Wake up in national parks and fall asleep to the sound of ocean waves.</p>
+                        </div>
+                        <div class="p-6">
+                            <div class="w-20 h-20 mx-auto bg-theme-alt rounded-2xl flex items-center justify-center text-primary dark:text-secondary text-3xl mb-6 shadow-sm border border-theme transform transition-transform hover:-translate-y-2">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-heading-theme mb-3">Cost Effective</h4>
+                            <p class="text-body-theme font-medium text-sm">Combine your transport, accommodation, and kitchen into one affordable daily rate.</p>
+                        </div>
+                        <div class="p-6">
+                            <div class="w-20 h-20 mx-auto bg-theme-alt rounded-2xl flex items-center justify-center text-primary dark:text-secondary text-3xl mb-6 shadow-sm border border-theme transform transition-transform hover:-translate-y-2">
+                                <i class="fas fa-paw"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-heading-theme mb-3">Pet Friendly</h4>
+                            <p class="text-body-theme font-medium text-sm">Never leave your furry best friend behind. Our vans are built for the whole family.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-20 md:py-32 bg-theme-alt border-b border-theme">
+                <div class="container mx-auto px-4 max-w-7xl">
+                    <div class="text-center mb-16">
+                        <span class="text-secondary font-black tracking-widest uppercase mb-4 block text-sm">The Crew</span>
+                        <h2 class="text-3xl md:text-5xl font-black text-heading-theme mb-4">Meet Our Core Team</h2>
+                        <p class="text-body-theme text-lg font-medium max-w-2xl mx-auto">Adventurers, mechanics, and logistics nerds dedicated to your trip.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <div class="bg-card-theme rounded-3xl p-6 text-center border border-theme shadow-sm hover:shadow-lg transition-all">
+                            <img src="Images\Marcus Thorne.jpg" alt="CEO" class="w-32 h-32 mx-auto rounded-full object-cover object-top mb-4 border-4 border-theme">
+                            <h4 class="text-xl font-bold text-heading-theme mb-1">Marcus Thorne</h4>
+                            <p class="text-secondary font-bold text-sm mb-4 uppercase tracking-wide">Founder & CEO</p>
+                            <p class="text-body-theme text-sm font-medium mb-4">Vanlife veteran who turned his passion for routing into a business.</p>
+                            <div class="flex justify-center gap-3">
+                                <a href="#" class="text-body-theme hover:text-primary transition-colors"><i class="fab fa-instagram text-xl"></i></a>
+                                <a href="#" class="text-body-theme hover:text-primary transition-colors"><i class="fab fa-linkedin text-xl"></i></a>
+                                <a href="#" class="text-body-theme hover:text-primary transition-colors"><i class="fab fa-facebook-f text-xl"></i></a>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-card-theme rounded-3xl p-6 text-center border border-theme shadow-sm hover:shadow-lg transition-all">
+                            <img src="Images\Elena Rostova.jpg" alt="COO" class="w-32 h-32 mx-auto rounded-full object-cover object-top mb-4 border-4 border-theme">
+                            <h4 class="text-xl font-bold text-heading-theme mb-1">Elena Rostova</h4>
+                            <p class="text-secondary font-bold text-sm mb-4 uppercase tracking-wide">Head of Operations</p>
+                            <p class="text-body-theme text-sm font-medium mb-4">Ensures every vehicle is pristine and every pickup is flawless.</p>
+                            <div class="flex justify-center gap-3">
+                                <a href="#" class="text-body-theme hover:text-primary transition-colors"><i class="fab fa-instagram text-xl"></i></a>
+                                <a href="#" class="text-body-theme hover:text-primary transition-colors"><i class="fab fa-linkedin text-xl"></i></a>
+                                <a href="#" class="text-body-theme hover:text-primary transition-colors"><i class="fab fa-facebook-f text-xl"></i></a>
+                            </div>
+                        </div>
+
+                        <div class="bg-card-theme rounded-3xl p-6 text-center border border-theme shadow-sm hover:shadow-lg transition-all">
+                            <img src="Images\David Chen.jpg" alt="Lead Mechanic" class="w-32 h-32 mx-auto rounded-full object-cover object-top mb-4 border-4 border-theme">
+                            <h4 class="text-xl font-bold text-heading-theme mb-1">David Chen</h4>
+                            <p class="text-secondary font-bold text-sm mb-4 uppercase tracking-wide">Lead Mechanic</p>
+                            <p class="text-body-theme text-sm font-medium mb-4">Master builder responsible  our custom off-grid interior designs.</p>
+                            <div class="flex justify-center gap-3">
+                                <a href="#" class="text-body-theme hover:text-primary transition-colors"><i class="fab fa-instagram text-xl"></i></a>
+                                <a href="#" class="text-body-theme hover:text-primary transition-colors"><i class="fab fa-linkedin text-xl"></i></a>
+                                <a href="#" class="text-body-theme hover:text-primary transition-colors"><i class="fab fa-facebook-f text-xl"></i></a>
+                            </div>
+                        </div>
+
+                        <div class="bg-card-theme rounded-3xl p-6 text-center border border-theme shadow-sm hover:shadow-lg transition-all">
+                            <img src="Images\Sarah Jenkins.jpg" alt="Customer Experience" class="w-32 h-32 mx-auto rounded-full object-cover object-top mb-4 border-4 border-theme">
+                            <h4 class="text-xl font-bold text-heading-theme mb-1">Sarah Jenkins</h4>
+                            <p class="text-secondary font-bold text-sm mb-4 uppercase tracking-wide">Customer Success</p>
+                            <p class="text-body-theme text-sm font-medium mb-4">Your personal 24/7 lifeline when you're out on the open road.</p>
+                            <div class="flex justify-center gap-3">
+                                <a href="#" class="text-body-theme hover:text-primary transition-colors"><i class="fab fa-instagram text-xl"></i></a>
+                                <a href="#" class="text-body-theme hover:text-primary transition-colors"><i class="fab fa-linkedin text-xl"></i></a>
+                                <a href="#" class="text-body-theme hover:text-primary transition-colors"><i class="fab fa-facebook-f text-xl"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+<section class="py-20 md:py-32 bg-theme-main border-b border-theme">
+                <div class="container mx-auto px-4 max-w-7xl">
+                    <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+                        <div class="lg:w-1/2 w-full order-2 lg:order-1 relative group">
+                            <img src="Images\Zero Camping.jpg" alt="Van Interior" class="rounded-3xl shadow-xl w-full h-[500px] object-cover border border-theme">
+                        </div>
+                        
+                        <div class="lg:w-1/2 w-full order-1 lg:order-2">
+                            <span class="text-secondary font-black tracking-widest uppercase mb-4 block text-sm">The Standard</span>
+                            <h2 class="text-3xl md:text-5xl font-black text-heading-theme mb-6">Our Fleet Quality Promise</h2>
+                            <p class="text-body-theme text-lg font-medium leading-relaxed mb-8">
+                                A breakdown ruins a road trip. That's why we own, maintain, and obsess over every single vehicle in our fleet. No third-party beaters, just pristine, late-model vans engineered for reliability.
+                            </p>
+                            
+                            <ul class="space-y-5">
+                                <li class="flex items-start gap-4">
+                                    <div class="w-8 h-8 rounded-full bg-primary/10 dark:bg-primary/30 flex items-center justify-center text-primary dark:text-secondary shrink-0 mt-1">
+                                        <i class="fas fa-wrench text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-heading-theme text-lg">In-House Maintenance</h4>
+                                        <p class="text-body-theme font-medium text-sm">Serviced by our certified mechanics every 5,000 miles.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-4">
+                                    <div class="w-8 h-8 rounded-full bg-primary/10 dark:bg-primary/30 flex items-center justify-center text-primary dark:text-secondary shrink-0 mt-1">
+                                        <i class="fas fa-bed text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-heading-theme text-lg">Premium Materials</h4>
+                                        <p class="text-body-theme font-medium text-sm">Memory foam mattresses, real wood cabinetry, and hotel-grade linens.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-4">
+                                    <div class="w-8 h-8 rounded-full bg-primary/10 dark:bg-primary/30 flex items-center justify-center text-primary dark:text-secondary shrink-0 mt-1">
+                                        <i class="fas fa-solar-panel text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-heading-theme text-lg">Off-Grid Ready</h4>
+                                        <p class="text-body-theme font-medium text-sm">High-capacity solar panels and lithium batteries standard on all rigs.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-20 md:py-32 bg-theme-alt border-b border-theme">
+                <div class="container mx-auto px-4 max-w-4xl">
+                    <div class="text-center mb-16">
+                        <span class="text-secondary font-black tracking-widest uppercase mb-4 block text-sm">History</span>
+                        <h2 class="text-3xl md:text-5xl font-black text-heading-theme">Our Milestones</h2>
+                    </div>
+
+                    <div class="relative border-l-2 border-primary/30 dark:border-secondary/30 ml-4 md:ml-8 space-y-12 pb-8">
+                        
+                        <div class="relative pl-8 md:pl-12">
+                            <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-secondary border-4 border-theme-alt shadow"></div>
+                            <span class="text-primary dark:text-secondary font-black text-xl block mb-1">2018</span>
+                            <h4 class="text-xl font-bold text-heading-theme mb-2">The First Van</h4>
+                            <p class="text-body-theme font-medium">GrowwRides was founded in a small garage in Colorado with a single, hand-built 2010 Sprinter Van named "Betsy".</p>
+                        </div>
+
+                        <div class="relative pl-8 md:pl-12">
+                            <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-secondary border-4 border-theme-alt shadow"></div>
+                            <span class="text-primary dark:text-secondary font-black text-xl block mb-1">2021</span>
+                            <h4 class="text-xl font-bold text-heading-theme mb-2">Fleet Expansion</h4>
+                            <p class="text-body-theme font-medium">Surpassed 50 custom-built vehicles and opened our second major hub in California, introducing the Classic RV line.</p>
+                        </div>
+
+                        <div class="relative pl-8 md:pl-12">
+                            <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-secondary border-4 border-theme-alt shadow"></div>
+                            <span class="text-primary dark:text-secondary font-black text-xl block mb-1">2023</span>
+                            <h4 class="text-xl font-bold text-heading-theme mb-2">Going Solar</h4>
+                            <p class="text-body-theme font-medium">Retro-fitted 100% of our fleet with off-grid solar architecture, allowing renters to boondock indefinitely.</p>
+                        </div>
+
+                        <div class="relative pl-8 md:pl-12">
+                            <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-primary border-4 border-theme-alt shadow animate-pulse"></div>
+                            <span class="text-primary dark:text-secondary font-black text-xl block mb-1">2026</span>
+                            <h4 class="text-xl font-bold text-heading-theme mb-2">National Coverage</h4>
+                            <p class="text-body-theme font-medium">Launched the GrowwRides digital planner and expanded to 15 pickup locations across the United States.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+           <section class="py-24 bg-orange-500 relative overflow-hidden text-center text-white shrink-0">
+    
+    <div class="absolute inset-0 z-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')]"></div>
+    
+    <div class="container mx-auto px-4 max-w-4xl relative z-10">
+        
+        <i class="fas fa-leaf text-5xl text-green-500 mb-6 block"></i>
+        
+        <h2 class="text-3xl md:text-5xl font-black mb-6 text-white">
+            Our Commitment to the Earth
+        </h2>
+        
+        <p class="text-cream text-lg font-medium leading-relaxed mb-10">
+            We believe that exploring nature shouldn't mean destroying it. For every rental booked, we calculate the carbon footprint and invest in certified reforestation projects to offset 100% of emissions. Furthermore, our cleaning supplies are biodegradable, and our vans are equipped with solar power to reduce generator reliance.
+        </p>
+        
+        <a href="contact.html" 
+           class="inline-block bg-white text-primary px-8 py-4 rounded-full font-bold transition-all hover:bg-secondary hover:text-white shadow-lg">
+            Learn About Our Green Initiatives
+        </a>
+
+    </div>
+</section>
+        </main>
+
+        <footer class="bg-primary py-12 md:py-16 shrink-0 relative">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 mb-12">
+                    <div>
+                        <a href="index.html" class="flex items-center gap-3 mb-6 no-underline">
+                            <div class="relative w-10 h-10 bg-white rounded-lg flex items-center justify-center shrink-0 border-2 border-secondary overflow-hidden">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M3 21L12 4L21 21" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M8 14L12 8L16 14" fill="#FB923C" fill-opacity="0.8"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <span class="text-xl md:text-2xl font-bold text-white block">Groww<span class="text-secondary">Rides</span></span>
+                            </div>
+                        </a>
+                        <div class="flex space-x-3 sm:space-x-4">
+                            <a href="#" class="w-10 h-10 bg-white/10 text-white rounded-full flex items-center justify-center hover:bg-secondary hover:text-white transition shadow-sm"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="w-10 h-10 bg-white/10 text-white rounded-full flex items-center justify-center hover:bg-secondary hover:text-white transition shadow-sm"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="w-10 h-10 bg-white/10 text-white rounded-full flex items-center justify-center hover:bg-secondary hover:text-white transition shadow-sm"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="w-10 h-10 bg-white/10 text-white rounded-full flex items-center justify-center hover:bg-secondary hover:text-white transition shadow-sm"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-bold mb-6 text-white">Quick Links</h3>
+                        <ul class="space-y-4 text-base">
+                            <li><a href="index.html" class="text-mint hover:text-white transition font-medium">Home</a></li>
+                            <li><a href="about.html" class="text-mint hover:text-white transition font-medium">About</a></li>
+                            <li><a href="blog.html" class="text-mint hover:text-white transition font-medium">Blog</a></li>
+                            <li><a href="contact.html" class="text-mint hover:text-white transition font-medium">Contact</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-bold mb-6 text-white">Support</h3>
+                        <ul class="space-y-4 text-base">
+                            <li><a href="faq.html" class="text-mint hover:text-white transition font-medium">FAQ & Insurance</a></li>
+                            <li><a href="contact.html" class="text-mint hover:text-white transition font-medium">Contact Us</a></li>
+                            <li><a href="pricing.html" class="text-mint hover:text-white transition font-medium">Pricing</a></li>
+                            <li><a href="#" class="text-mint hover:text-white transition font-medium">Cancellation Terms</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-bold mb-4 text-white">Join the Journey</h3>
+                        <p class="text-mint mb-6 text-base font-medium leading-relaxed">Subscribe for early access to new routes and special rental discounts.</p>
+                        <form class="flex flex-col gap-3">
+                            <input type="email" placeholder="Your email" class="w-full px-4 py-3 rounded-lg bg-white border border-transparent text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-secondary font-medium shadow-sm" required>
+                            <button type="submit" class="w-full bg-secondary text-white px-4 py-3 rounded-lg font-bold hover:bg-white hover:text-secondary transition shadow-sm">
+                                Subscribe
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="border-t border-white/20 pt-8 flex flex-col md:flex-row justify-between items-center text-base font-medium relative">
+                    <p class="mb-4 md:mb-0 text-mint">© 2026 GrowwRides. All rights reserved.</p>
+                    
+                    <div class="flex gap-6 lg:pr-16 w-full md:w-auto justify-end">
+                        <a href="#" class="text-mint hover:text-white transition">Privacy Policy</a>
+                        <a href="#" class="text-mint hover:text-white transition">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <button id="scroll-top" class="fixed bottom-6 right-6 md:bottom-8 md:right-8 w-10 h-10 md:w-12 md:h-12 bg-secondary text-white rounded-full shadow-lg hidden hover:bg-white hover:text-primary transition z-50">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // --- THEME & RTL LOGIC ---
+        const desktopThemeToggleBtn = document.getElementById('desktop-theme-toggle-btn');
+        const desktopThemeIcon = document.getElementById('desktop-theme-icon');
+        const mobileThemeToggle = document.getElementById('mobile-theme-toggle');
+        const mobileThemeIcon = document.getElementById('mobile-theme-icon');
+        const htmlElement = document.documentElement;
+        const mobileRtlToggle = document.getElementById('mobile-rtl-toggle');
+        const desktopRtlToggleBtn = document.getElementById('desktop-rtl-toggle-btn');
+        
+        // Initialize Theme
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        htmlElement.setAttribute('data-theme', currentTheme);
+        if (currentTheme === 'dark') {
+            htmlElement.classList.add('dark');
+            if (desktopThemeIcon) desktopThemeIcon.className = 'fas fa-sun';
+            if (mobileThemeIcon) mobileThemeIcon.className = 'fas fa-sun';
+        }
+
+        function toggleTheme() {
+            const isDark = htmlElement.getAttribute('data-theme') === 'dark';
+            const newTheme = isDark ? 'light' : 'dark';
+            
+            htmlElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            if (newTheme === 'dark') {
+                htmlElement.classList.add('dark');
+            } else {
+                htmlElement.classList.remove('dark');
+            }
+            
+            if (desktopThemeIcon) desktopThemeIcon.className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-circle-half-stroke';
+            if (mobileThemeIcon) mobileThemeIcon.className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-circle-half-stroke';
+        }
+
+        if (desktopThemeToggleBtn) desktopThemeToggleBtn.addEventListener('click', toggleTheme);
+        if (mobileThemeToggle) mobileThemeToggle.addEventListener('click', toggleTheme);
+        
+        // Desktop RTL Toggle
+        const currentDir = localStorage.getItem('direction') || 'ltr';
+        htmlElement.setAttribute('dir', currentDir);
+        
+        function toggleRTL() {
+            const direction = htmlElement.getAttribute('dir') === 'rtl' ? 'ltr' : 'rtl';
+            htmlElement.setAttribute('dir', direction);
+            localStorage.setItem('direction', direction);
+        }
+        if (desktopRtlToggleBtn) desktopRtlToggleBtn.addEventListener('click', toggleRTL);
+        if (mobileRtlToggle) mobileRtlToggle.addEventListener('click', toggleRTL);
+
+        // --- DROPDOWNS & MENU ---
+        function toggleDesktopDropdown(id) {
+            document.querySelectorAll('.dropdown').forEach(d => {
+                if(d.id !== id) d.classList.remove('active');
+            });
+            document.getElementById(id).classList.toggle('active');
+        }
+        
+        function toggleMobileDropdown(id) {
+            document.getElementById(id).classList.toggle('active');
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.dropdown')) {
+                document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('active'));
+            }
+        });
+
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMobileMenu = document.getElementById('close-mobile-menu');
+
+        if(mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('active');
+            });
+        }
+        if(closeMobileMenu) {
+            closeMobileMenu.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        }
+
+        // --- SMOOTH SCROLL & OFFSET ---
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    e.preventDefault();
+                    mobileMenu.classList.remove('active'); 
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70, 
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // --- SCROLL TOP BUTTON ---
+        const scrollTopBtn = document.getElementById('scroll-top');
+        window.addEventListener('scroll', () => {
+            scrollTopBtn.classList.toggle('hidden', window.scrollY <= 300);
+        });
+        scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        
+        window.addEventListener('resize', () => {
+            if(window.innerWidth >= 1280) mobileMenu.classList.remove('active');
+        });
+    </script>
+</body>
+</html>

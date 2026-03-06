@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Page Not Found - GrowwRides">
+    <title>404 - Off The Beaten Path | GrowwRides</title>
+    <link rel="icon" type="image/jpeg" href="Images/growwpark_logo.jpg">
+    
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: ['class', '[data-theme="dark"]'],
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        // GrowwRides Theme Colors
+                        primary: {
+                            DEFAULT: '#0F766E', // Deep Emerald Green
+                            light: '#14B8A6',   // Lighter Teal/Emerald
+                        },
+                        secondary: {
+                            DEFAULT: '#FB923C', // Sunset Orange
+                            dark: '#EA580C',    // Darker Orange
+                            light: '#FDBA74',   // Lighter Orange
+                        },
+                        bg: {
+                            DEFAULT: '#F8FAF9', // Minty Off-White
+                            dark: '#0F172A',    // Charcoal Black
+                        },
+                        card: {
+                            DEFAULT: '#FFFFFF',
+                            dark: '#064E3B',    // Card Dark (Emerald Dark)
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s infinite ease-in-out',
+                        'fadeInUp': 'fadeInUp 0.8s ease-out',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Base Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .float-animation {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease forwards;
+            opacity: 0; /* Start hidden */
+            animation-fill-mode: forwards;
+        }
+
+        /* Scrollbar aesthetics */
+        body::-webkit-scrollbar {
+            width: 8px;
+        }
+        body::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        body::-webkit-scrollbar-thumb {
+            background-color: #CBD5E1;
+            border-radius: 20px;
+        }
+        .dark body::-webkit-scrollbar-thumb {
+            background-color: #334155;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col relative bg-bg dark:bg-bg-dark text-primary dark:text-gray-200 transition-colors duration-300 overflow-x-hidden m-0 p-0 antialiased">
+
+    <div class="fixed top-6 right-6 z-50 flex items-center gap-2 lg:gap-3 shrink-0">
+        <button id="themeToggle" class="w-10 h-10 bg-primary/10 dark:bg-white/10 rounded-lg flex items-center justify-center text-primary dark:text-white transition-all duration-300 hover:bg-secondary dark:hover:bg-secondary hover:text-white dark:hover:text-primary shrink-0 border-0 cursor-pointer shadow-sm" title="Toggle Dark Mode">
+            <i class="fas fa-circle-half-stroke" id="theme-icon"></i>
+        </button>
+        <button id="rtlToggle" class="w-10 h-10 bg-primary/10 dark:bg-white/10 rounded-lg flex items-center justify-center text-primary dark:text-white transition-all duration-300 hover:bg-secondary dark:hover:bg-secondary hover:text-white dark:hover:text-primary shrink-0 border-0 cursor-pointer shadow-sm" title="Toggle RTL">
+            <i class="fas fa-right-left"></i>
+        </button>
+    </div>
+
+    <div class="flex-grow flex items-center justify-center px-4 py-12">
+        <div class="max-w-3xl w-full text-center relative z-10">
+            
+            <div class="flex flex-col items-center justify-center mb-6 fade-in" style="animation-delay: 0.1s;">
+                <div class="relative w-16 h-16 bg-white rounded-2xl flex items-center justify-center shrink-0 shadow-lg border-2 border-secondary overflow-hidden mb-3">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="transform hover:scale-110 transition-transform duration-300">
+                        <path d="M3 21L12 4L21 21" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M8 14L12 8L16 14" fill="#FB923C" fill-opacity="0.8"/>
+                        <circle cx="12" cy="18" r="1.5" fill="#0F766E"/>
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-black text-primary dark:text-white tracking-tight">Groww<span class="text-secondary">Rides</span></h3>
+            </div>
+
+            <div class="float-animation fade-in relative py-4" style="animation-delay: 0.2s;">
+                <h1 class="text-[8rem] md:text-[12rem] font-black text-secondary/90 leading-none select-none drop-shadow-sm">
+                    404
+                </h1>
+                
+                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-primary/5 dark:text-white/5 pointer-events-none z-[-1]">
+                    <i class="fas fa-map-signs text-[12rem] md:text-[16rem]"></i>
+                </div>
+            </div>
+
+            <h2 class="text-3xl md:text-5xl font-black mt-2 mb-4 fade-in text-primary dark:text-white" style="animation-delay: 0.3s;">
+                Off the Beaten Path?
+            </h2>
+
+            <p class="text-lg text-gray-500 dark:text-gray-400 mb-10 fade-in max-w-md mx-auto leading-relaxed" style="animation-delay: 0.4s;">
+                We love a good detour, but we can't seem to find the page you're looking for. The route might have changed, or you're truly off the grid.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 fade-in" style="animation-delay: 0.5s;">
+                <a href="index.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-primary hover:bg-primary-light text-white font-bold px-8 py-3.5 rounded-xl transition-all transform hover:-translate-y-1 shadow-xl hover:shadow-2xl text-sm border border-transparent">
+                    <i class="fas fa-home"></i>
+                    <span>Back to Basecamp</span>
+                </a>
+
+                <a href="contact.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-white dark:bg-card-dark hover:bg-gray-50 dark:hover:bg-primary-light text-primary dark:text-white font-bold px-8 py-3.5 rounded-xl transition-all transform hover:-translate-y-1 shadow-lg border border-gray-200 dark:border-primary-light text-sm group">
+                    <i class="fas fa-headset text-secondary group-hover:scale-110 transition-transform"></i>
+                    <span>Contact Support</span>
+                </a>
+            </div>
+
+            <div class="mt-16 pt-8 border-t border-gray-200 dark:border-slate-800 fade-in w-full max-w-lg mx-auto" style="animation-delay: 0.6s;">
+                <p class="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-6">Or try exploring these</p>
+                
+                <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-sm font-semibold">
+                    <a href="index.html" class="flex items-center gap-2 text-primary dark:text-gray-300 hover:text-secondary dark:hover:text-secondary transition-colors group">
+                        <span class="w-8 h-8 rounded-lg bg-secondary/10 flex items-center justify-center group-hover:bg-secondary group-hover:text-white transition-colors text-secondary">
+                            <i class="fas fa-caravan text-xs"></i>
+                        </span>
+                        Rent a Van
+                    </a>
+                    
+                    <a href="roadtrips.html" class="flex items-center gap-2 text-primary dark:text-gray-300 hover:text-secondary dark:hover:text-secondary transition-colors group">
+                        <span class="w-8 h-8 rounded-lg bg-secondary/10 flex items-center justify-center group-hover:bg-secondary group-hover:text-white transition-colors text-secondary">
+                            <i class="fas fa-map-marked-alt text-xs"></i>
+                        </span>
+                        Road Trips
+                    </a>
+                    
+                    <a href="blog.html" class="flex items-center gap-2 text-primary dark:text-gray-300 hover:text-secondary dark:hover:text-secondary transition-colors group">
+                        <span class="w-8 h-8 rounded-lg bg-secondary/10 flex items-center justify-center group-hover:bg-secondary group-hover:text-white transition-colors text-secondary">
+                            <i class="fas fa-book-open text-xs"></i>
+                        </span>
+                        Read Journal
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
+    <div class="py-6 text-center text-xs text-gray-400 dark:text-gray-500 fade-in" style="animation-delay: 0.8s;">
+        &copy; 2026 GrowwRides. All rights reserved.
+    </div>
+
+    <div class="absolute top-0 left-0 w-64 h-64 bg-secondary/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 bg-primary/10 dark:bg-secondary/5 rounded-full blur-3xl translate-x-1/3 translate-y-1/3 pointer-events-none"></div>
+
+    <script>
+        const htmlElement = document.documentElement;
+        const themeToggle = document.getElementById("themeToggle");
+        const rtlToggle = document.getElementById("rtlToggle");
+
+        // ✅ THEME TOGGLE LOGIC
+        function toggleDarkMode() {
+            htmlElement.classList.toggle('dark');
+            const isDark = htmlElement.classList.contains('dark');
+            htmlElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            
+            // Sync the icon
+            const themeIcon = document.getElementById('theme-icon');
+            if (themeIcon) {
+                themeIcon.className = isDark ? 'fas fa-sun' : 'fas fa-circle-half-stroke';
+            }
+        }
+
+        if (themeToggle) themeToggle.addEventListener("click", toggleDarkMode);
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme');
+        const themeIcon = document.getElementById('theme-icon');
+        
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+            htmlElement.classList.add("dark");
+            htmlElement.setAttribute('data-theme', 'dark');
+            if (themeIcon) themeIcon.className = 'fas fa-sun';
+        } else {
+            htmlElement.setAttribute('data-theme', 'light');
+            if (themeIcon) themeIcon.className = 'fas fa-circle-half-stroke';
+        }
+
+        // ✅ RTL TOGGLE LOGIC
+        function toggleRTL() {
+            const current = htmlElement.getAttribute("dir") || "ltr";
+            const next = current === "rtl" ? "ltr" : "rtl";
+            htmlElement.setAttribute("dir", next);
+            localStorage.setItem("direction", next);
+        }
+        
+        if (rtlToggle) rtlToggle.addEventListener("click", toggleRTL);
+        
+        if (localStorage.getItem("direction") === "rtl") {
+            htmlElement.setAttribute("dir", "rtl");
+        }
+
+        console.log('✅ GrowwRides 404 Loaded');
+    </script>
+
+</body>
+</html>

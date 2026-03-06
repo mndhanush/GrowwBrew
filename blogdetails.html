@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" dir="ltr" class="scroll-smooth w-full overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="GrowwRides Blog Details">
+    <title>GrowwRides | Blog Article</title>
+    <link rel="icon" type="image/jpeg" href="Images/growwpark_logo.jpg">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#0F766E',   
+                        secondary: '#FB923C', 
+                        mint: '#99F6E4',      
+                        base: '#0F172A',      
+                        cream: '#F4FBF9',     
+                        warmgray: '#99F6E4',  
+                        charcoal: '#0F172A',  
+                        'card-dark': '#064E3B'
+                    },
+                    animation: {
+                        'fadeInUp': 'fadeInUp 0.8s ease-out',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            'from': { opacity: '0', transform: 'translateY(20px)' },
+                            'to': { opacity: '1', transform: 'translateY(0)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        :root {
+            --primary-color: #0F766E; 
+            --secondary-color: #FB923C; 
+            --bg-color: #F8FAF9; 
+            --bg-alt: #EBF4F1; 
+            --card-bg: #FFFFFF;    
+            --text-main: #334155; 
+            --text-heading: #0F172A; 
+            --navbar-bg: #0F766E; 
+            --border-color: #99F6E4; 
+        }
+        
+        [data-theme="dark"] {
+            --primary-color: #0F172A;   
+            --secondary-color: #FB923C; 
+            --bg-color: #0F172A; 
+            --bg-alt: #1E293B; 
+            --card-bg: #064E3B; 
+            --text-main: #CBD5E1; 
+            --text-heading: #F8FAF9; 
+            --navbar-bg: #0F172A;
+            --border-color: #0F766E;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html, body { 
+            overflow-x: hidden !important; 
+            width: 100%; 
+            max-width: 100vw;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        h1, h2, h3, h4, h5, h6 { color: var(--text-heading) !important; }
+        p, label, span, li { color: var(--text-main); }
+        
+        .bg-theme-main { background-color: var(--bg-color); }
+        .bg-theme-alt { background-color: var(--bg-alt); }
+        .bg-card-theme { background-color: var(--card-bg); }
+        .text-heading-theme { color: var(--text-heading) !important; }
+        .text-body-theme { color: var(--text-main) !important; }
+        .border-theme { border-color: var(--border-color); }
+        .bg-primary { background-color: var(--primary-color) !important; color: #F4FBF9 !important; } 
+        .bg-secondary { background-color: var(--secondary-color) !important; color: #F4FBF9 !important; }
+
+        /* Navbar Styles */
+        .navbar-container {
+            background-color: var(--navbar-bg);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: background-color 0.3s ease;
+            height: 70px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-link {
+            color: #F4FBF9 !important; 
+            padding: 8px 8px; 
+            transition: all 0.3s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-weight: 500;
+            white-space: nowrap;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+        
+        .nav-link:hover, .nav-link.active { color: var(--secondary-color) !important; font-weight: 600; }
+        
+        /* Dropdowns */
+        .dropdown { position: relative; }
+        .dropdown-menu {
+            position: absolute; top: 100%; left: 0;
+            background-color: var(--navbar-bg); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px;
+            min-width: 200px; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s ease;
+            z-index: 1000; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        #dashboard-dropdown .dropdown-menu { left: auto; right: 0; }
+        .dropdown:hover .dropdown-menu, .dropdown.active .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-item {
+            display: block; padding: 12px 20px; color: #F4FBF9 !important;
+            transition: all 0.3s ease; border-bottom: 1px solid rgba(255, 255, 255, 0.05); font-size: 0.9rem;
+        }
+        .dropdown-item:hover { background-color: rgba(251, 146, 60, 0.1); color: var(--secondary-color) !important; padding-left: 25px; }
+        .dropdown-arrow { font-size: 0.7rem; transition: transform 0.3s ease; color: inherit; }
+        .dropdown:hover .dropdown-arrow { transform: rotate(180deg); }
+        
+        /* Mobile Menu */
+        .mobile-menu { transform: translateX(-100%); transition: transform 0.3s ease; background-color: var(--navbar-bg); color: #F4FBF9; }
+        .mobile-menu.active { transform: translateX(0); }
+        .mobile-dropdown-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; padding-left: 20px; background-color: rgba(255,255,255,0.05); border-radius: 8px; }
+        .mobile-dropdown-content a { color: #99F6E4 !important; } 
+        .mobile-dropdown-content a:hover { color: var(--secondary-color) !important; }
+        .mobile-dropdown-content.active { max-height: 500px; margin: 5px 0; }
+        .hamburger-line { transition: stroke-dasharray 0.3s, stroke-dashoffset 0.3s, transform 0.3s ease; transform-origin: center; }
+        .group:hover .hamburger-line-2 { transform: translateX(4px); stroke: var(--secondary-color); }
+        .group:hover .hamburger-line-1, .group:hover .hamburger-line-3 { stroke: var(--secondary-color); }
+        
+        @media (max-width: 1279px) { .desktop-nav, .navbar-right-desktop { display: none !important; } .mobile-menu-button { display: flex !important; } }
+        @media (min-width: 1280px) { .desktop-nav, .navbar-right-desktop { display: flex !important; } .mobile-menu-button { display: none !important; } }
+    </style>
+</head>
+<body class="w-full overflow-x-hidden m-0 p-0 antialiased">
+
+   <div class="relative w-full max-w-full overflow-x-hidden flex flex-col min-h-screen">
+        
+        <nav id="navbar" class="navbar-container fixed top-0 inset-x-0 z-[1000]">
+            <div class="container mx-auto px-4 w-full">
+                <div class="flex items-center justify-between">
+                    
+                    <a href="index.html" class="flex items-center gap-3 no-underline transition-transform duration-300 hover:scale-105 group">
+                        <div class="relative w-10 h-10 bg-white rounded-lg flex items-center justify-center shrink-0 shadow-lg border-2 border-secondary overflow-hidden">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="transform group-hover:scale-110 transition-transform duration-300">
+                                <path d="M3 21L12 4L21 21" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M8 14L12 8L16 14" fill="#FB923C" fill-opacity="0.8"/>
+                                <circle cx="12" cy="18" r="1.5" fill="#0F766E"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-xl md:text-2xl font-black text-white tracking-tight">Groww<span class="text-secondary">Rides</span></div>
+                        </div>
+                    </a>
+                    
+                    <div class="desktop-nav items-center space-x-0 xl:space-x-1 hidden xl:flex">
+                        <div class="dropdown" id="home-dropdown">
+                            <div class="nav-link" onclick="toggleDesktopDropdown('home-dropdown')">
+                                Home <i class="fas fa-chevron-down dropdown-arrow"></i>
+                            </div>
+                           <div class="dropdown-menu">
+                                <a href="index.html" class="dropdown-item">Home 1 </a>
+                                <a href="home-2.html" class="dropdown-item">Home 2 </a>
+                            </div>
+                        </div>
+                        <a href="about.html" class="nav-link">About</a>
+                        <a href="roadtrips.html" class="nav-link">RoadTrips</a>
+                        <a href="blog.html" class="nav-link active">Blog</a>
+                        <a href="pricing.html" class="nav-link">Pricing</a>
+                        <a href="faq.html" class="nav-link">FAQ</a>
+                        <a href="contact.html" class="nav-link">Contact</a>
+
+                        <div class="dropdown" id="dashboard-dropdown">
+                            <div class="nav-link" onclick="toggleDesktopDropdown('dashboard-dropdown')">
+                                Dashboard <i class="fas fa-chevron-down dropdown-arrow"></i>
+                            </div>
+                            <div class="dropdown-menu">
+                                <a href="user-dashboard.html" class="dropdown-item">User</a>
+                                <a href="admin-dashboard.html" class="dropdown-item">Admin</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="navbar-right-desktop flex items-center gap-2 lg:gap-3 shrink-0">
+                        <button class="w-10 h-10 bg-white text-primary rounded-lg flex items-center justify-center transition-all duration-300 hover:bg-secondary hover:text-white shrink-0 border-0 cursor-pointer shadow-md" id="desktop-theme-toggle-btn" title="Toggle Dark Mode">
+                            <i class="fas fa-circle-half-stroke" id="desktop-theme-icon"></i>
+                        </button>
+                        <button class="w-10 h-10 bg-white text-primary rounded-lg flex items-center justify-center transition-all duration-300 hover:bg-secondary hover:text-white shrink-0 border-0 cursor-pointer shadow-md" id="desktop-rtl-toggle-btn" title="Toggle RTL">
+                            <i class="fas fa-right-left"></i>
+                        </button>
+                        <a href="login.html" class="bg-secondary text-white px-5 py-2.5 rounded-lg font-bold text-sm transition-all hover:bg-white hover:text-primary shadow-lg hover:shadow-xl flex items-center gap-2 shrink-0">
+                            <i class="fas fa-user"></i> Login
+                        </a>
+                    </div>
+                    
+                    <button id="mobile-menu-btn" class="hidden text-white cursor-pointer bg-transparent border-0 mobile-menu-button items-center justify-center h-10 w-10 group relative hover:text-secondary transition-colors">
+                        <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        
+        <div id="mobile-menu" class="mobile-menu fixed inset-0 z-[9999] overflow-y-auto">
+            <div class="p-4 sm:p-6">
+                <div class="flex flex-wrap justify-between items-center mb-8 gap-3">
+                    <a href="index.html" class="flex items-center gap-2">
+                        <div class="relative w-10 h-10 bg-white rounded-lg flex items-center justify-center shrink-0 shadow-lg border-2 border-secondary overflow-hidden">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 21L12 4L21 21" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M8 14L12 8L16 14" fill="#FB923C" fill-opacity="0.8"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-lg md:text-2xl font-black text-white tracking-tight">Groww<span class="text-secondary">Rides</span></div>
+                        </div>
+                    </a>
+                    
+                    <div class="flex items-center bg-[#0F766E] rounded-lg px-2 py-1 shadow-md border border-white/10">
+                        <button id="mobile-theme-toggle" class="w-9 h-9 sm:w-10 sm:h-10 text-white flex items-center justify-center text-base sm:text-lg transition-all hover:text-secondary border-0 cursor-pointer bg-transparent">
+                            <i class="fas fa-circle-half-stroke" id="mobile-theme-icon"></i>
+                        </button>
+                        <button id="mobile-rtl-toggle" class="w-9 h-9 sm:w-10 sm:h-10 text-white flex items-center justify-center text-base sm:text-lg transition-all hover:text-secondary border-0 cursor-pointer bg-transparent">
+                            <i class="fas fa-right-left"></i>
+                        </button>
+                        <button id="close-mobile-menu" class="w-9 h-9 sm:w-10 sm:h-10 text-white flex items-center justify-center text-xl sm:text-2xl transition-transform active:scale-90 border-0 cursor-pointer bg-transparent hover:text-secondary">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="space-y-1">
+                    <div>
+                        <button id="mobile-home-btn" class="flex items-center justify-between w-full font-medium text-white text-lg py-3 px-2 no-underline cursor-pointer border-0 bg-transparent hover:text-secondary transition-colors" onclick="toggleMobileDropdown('home-mobile')">
+                            Home
+                            <i class="fas fa-chevron-down dropdown-arrow text-warmgray"></i>
+                        </button>
+                        <div id="home-mobile" class="mobile-dropdown-content">
+                            <a href="index.html" class="block py-2.5 transition-all duration-300 text-white hover:text-secondary">Home 1</a>
+                            <a href="home-2.html" class="block py-2.5 transition-all duration-300 text-white hover:text-secondary">Home 2</a>
+                        </div>
+                    </div>
+                    
+                    <a href="about.html" class="flex items-center justify-between w-full text-white text-lg font-medium py-3 px-2 no-underline border-b border-white/10 hover:text-secondary transition-colors">About</a>
+                    <a href="roadtrips.html" class="flex items-center justify-between w-full text-white text-lg font-medium py-3 px-2 no-underline border-b border-white/10 hover:text-secondary transition-colors">Road Trips</a>
+                    <a href="blog.html" class="flex items-center justify-between w-full text-secondary font-bold text-lg py-3 px-2 no-underline border-b border-white/10">Blog</a>
+                    <a href="pricing.html" class="flex items-center justify-between w-full text-white text-lg font-medium py-3 px-2 no-underline border-b border-white/10 hover:text-secondary transition-colors">Pricing</a>
+                    <a href="faq.html" class="flex items-center justify-between w-full text-white text-lg font-medium py-3 px-2 no-underline border-b border-white/10 hover:text-secondary transition-colors">FAQ</a>
+                    <a href="contact.html" class="flex items-center justify-between w-full text-white text-lg font-medium py-3 px-2 no-underline border-b border-white/10 hover:text-secondary transition-colors">Contact</a>
+                    
+                    <div class="mt-2">
+                        <button class="flex items-center justify-between w-full text-white text-lg font-medium py-3 px-2 no-underline cursor-pointer border-0 bg-transparent hover:text-secondary transition-colors" onclick="toggleMobileDropdown('dashboard-mobile')">
+                            Dashboard
+                            <i class="fas fa-chevron-down dropdown-arrow text-warmgray"></i>
+                        </button>
+                        <div id="dashboard-mobile" class="mobile-dropdown-content">
+                            <a href="user-dashboard.html" class="block py-2.5 text-white hover:text-secondary">User</a>
+                            <a href="admin-dashboard.html" class="block py-2.5 text-white hover:text-secondary">Admin</a>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 pt-6 border-t border-white/10">
+                        <a href="login.html" class="bg-secondary text-white w-full py-3.5 rounded-xl font-bold text-lg transition-all hover:bg-white hover:text-primary flex items-center justify-center gap-2 shadow-lg">
+                            <i class="fas fa-user"></i> Login
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <main class="w-full flex-grow pt-[70px]">
+            
+            <section class="min-h-[calc(100vh-70px)] flex flex-col items-center justify-center relative overflow-hidden bg-gray-50 dark:bg-black">
+                <div class="absolute inset-0 z-0">
+                    <img id="hero-bg" src="" alt="Article Cover" class="w-full h-full object-cover">
+                </div>
+                
+                <div class="container mx-auto px-4 relative z-10 animate-fadeInUp flex flex-col justify-end h-full pb-16 pt-20 max-w-4xl text-center md:text-left">
+                    <div class="mb-4 flex flex-wrap gap-2 justify-center md:justify-start">
+                        <a href="blog.html" class="text-black dark:text-secondary hover:text-secondary dark:hover:text-white font-bold text-sm tracking-widest uppercase transition-colors"><i class="fas fa-arrow-left mr-2"></i>Back to Blog</a>
+                        <span class="text-black dark:text-white mx-2 hidden md:inline">|</span>
+                        <span id="hero-category" class="bg-primary/30 dark:bg-primary/80 backdrop-blur text-black dark:text-white px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase shadow-sm"></span>
+                    </div>
+                    
+                    <h1 id="hero-title" class="text-4xl md:text-5xl lg:text-7xl font-black text-black dark:text-secondary mb-6 leading-tight"></h1>
+                    
+                    <p id="hero-desc" class="text-lg md:text-xl text-black dark:text-white font-medium mb-8 max-w-3xl"></p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center gap-4 text-black dark:text-white justify-center md:justify-start">
+                        <img id="author-img" src="" alt="Author" class="w-14 h-14 rounded-full border-2 border-secondary object-cover object-center shadow-md">
+                        <div class="text-center sm:text-left">
+                            <p id="author-name" class="font-bold text-lg text-black dark:text-white"></p>
+                            <p id="article-date" class="text-sm text-black dark:text-cream font-medium flex items-center justify-center sm:justify-start gap-2"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-16 md:py-24 bg-theme-main">
+                <div class="container mx-auto px-4 max-w-3xl">
+                    <div id="article-body" class="text-body-theme text-lg leading-relaxed font-medium space-y-8">
+                        </div>
+                </div>
+            </section>
+
+            <section class="py-8 bg-theme-main border-b border-theme">
+                <div class="container mx-auto px-4 max-w-3xl">
+                    <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-bold text-heading-theme mr-2">Tags:</span>
+                            <a href="#" class="bg-card-theme px-4 py-1.5 rounded-full text-xs font-bold text-primary dark:text-secondary border border-theme hover:border-secondary transition-colors shadow-sm">#Vanlife</a>
+                            <a href="#" class="bg-card-theme px-4 py-1.5 rounded-full text-xs font-bold text-primary dark:text-secondary border border-theme hover:border-secondary transition-colors shadow-sm" id="dynamic-tag"></a>
+                        </div>
+                        
+                        <div class="flex items-center gap-3">
+                            <span class="font-bold text-heading-theme">Share:</span>
+                            <a href="#" class="w-10 h-10 bg-card-theme rounded-full flex items-center justify-center text-primary dark:text-secondary border border-theme hover:bg-secondary hover:text-white transition-all shadow-sm"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="w-10 h-10 bg-card-theme rounded-full flex items-center justify-center text-primary dark:text-secondary border border-theme hover:bg-secondary hover:text-white transition-all shadow-sm"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="w-10 h-10 bg-card-theme rounded-full flex items-center justify-center text-primary dark:text-secondary border border-theme hover:bg-secondary hover:text-white transition-all shadow-sm"><i class="fas fa-link"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-16 bg-theme-alt border-b border-theme">
+                <div class="container mx-auto px-4 max-w-3xl">
+                    <div class="bg-card-theme p-8 md:p-10 rounded-[2rem] border border-theme shadow-lg flex flex-col md:flex-row items-center gap-8 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-bl-full z-0"></div>
+                        <img id="bio-img" src="" alt="Author" class="w-32 h-32 rounded-full object-cover object-center border-4 border-white dark:border-card-dark shadow-md relative z-10 shrink-0">
+                        
+                        <div class="text-center md:text-left relative z-10">
+                            <h3 id="bio-name" class="text-2xl font-black text-heading-theme mb-1"></h3>
+                            <p class="text-secondary font-bold text-sm uppercase tracking-wide mb-3">Staff Writer & Vanlife Expert</p>
+                            <p class="text-body-theme text-sm font-medium leading-relaxed mb-5">
+                                Dedicated to finding the best routes, sharing vital road hacks, and making your campervan journey as smooth as possible. Follow their latest adventures below.
+                            </p>
+                            <a href="blog.html" class="text-primary dark:text-secondary font-bold hover:underline">Read all posts by <span id="bio-link-name"></span> <i class="fas fa-arrow-right ml-1 text-sm"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-20 bg-theme-main border-b border-theme">
+                <div class="container mx-auto px-4 max-w-4xl text-center">
+                    <i class="fas fa-envelope-open-text text-5xl text-primary dark:text-secondary mb-6 block"></i>
+                    <h2 class="text-3xl md:text-5xl font-black text-heading-theme mb-6">Stay in the Loop</h2>
+                    <p class="text-body-theme text-lg font-medium mb-10">Join thousands of vanlife enthusiasts getting our best travel tips, secret camping spots, and gear reviews delivered straight to their inbox every week.</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                        <input type="email" placeholder="Enter your email..." class="px-6 py-4 rounded-xl border border-theme bg-card-theme text-heading-theme focus:outline-none focus:ring-2 focus:ring-secondary w-full sm:w-96 shadow-sm font-medium">
+                        <button class="bg-primary text-white px-8 py-4 rounded-xl font-bold hover:bg-secondary transition-colors shadow-sm whitespace-nowrap w-full sm:w-auto">Subscribe Now</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-20 bg-theme-alt">
+                <div class="container mx-auto px-4 max-w-7xl">
+                    <div class="text-center mb-12">
+                        <h2 class="text-3xl md:text-4xl font-black text-heading-theme">Latest Articles</h2>
+                        <p class="text-body-theme font-medium mt-2">More tips and guides to fuel your journey.</p>
+                    </div>
+
+                    <div id="related-articles-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        </div>
+                </div>
+            </section>
+
+        </main>
+
+   <footer class="bg-primary py-12 md:py-16 shrink-0 relative">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 mb-12">
+                    <div>
+                        <a href="index.html" class="flex items-center gap-3 mb-6 no-underline">
+                            <div class="relative w-10 h-10 bg-white rounded-lg flex items-center justify-center shrink-0 border-2 border-secondary overflow-hidden">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M3 21L12 4L21 21" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M8 14L12 8L16 14" fill="#FB923C" fill-opacity="0.8"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <span class="text-xl md:text-2xl font-bold text-white block">Groww<span class="text-secondary">Rides</span></span>
+                            </div>
+                        </a>
+                        <div class="flex space-x-3 sm:space-x-4">
+                            <a href="#" class="w-10 h-10 bg-white/10 text-white rounded-full flex items-center justify-center hover:bg-secondary hover:text-white transition shadow-sm"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="w-10 h-10 bg-white/10 text-white rounded-full flex items-center justify-center hover:bg-secondary hover:text-white transition shadow-sm"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="w-10 h-10 bg-white/10 text-white rounded-full flex items-center justify-center hover:bg-secondary hover:text-white transition shadow-sm"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="w-10 h-10 bg-white/10 text-white rounded-full flex items-center justify-center hover:bg-secondary hover:text-white transition shadow-sm"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-bold mb-6 text-white">Quick Links</h3>
+                        <ul class="space-y-4 text-base">
+                            <li><a href="index.html" class="text-mint hover:text-white transition font-medium">Home</a></li>
+                            <li><a href="about.html" class="text-mint hover:text-white transition font-medium">About</a></li>
+                            <li><a href="blog.html" class="text-mint hover:text-white transition font-medium">Blog</a></li>
+                            <li><a href="contact.html" class="text-mint hover:text-white transition font-medium">Contact</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-bold mb-6 text-white">Support</h3>
+                        <ul class="space-y-4 text-base">
+                            <li><a href="faq.html" class="text-mint hover:text-white transition font-medium">FAQ & Insurance</a></li>
+                            <li><a href="contact.html" class="text-mint hover:text-white transition font-medium">Contact Us</a></li>
+                            <li><a href="pricing.html" class="text-mint hover:text-white transition font-medium">Pricing</a></li>
+                            <li><a href="#" class="text-mint hover:text-white transition font-medium">Cancellation Terms</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-bold mb-4 text-white">Join the Journey</h3>
+                        <p class="text-mint mb-6 text-base font-medium leading-relaxed">Subscribe for early access to new routes and special rental discounts.</p>
+                        <form class="flex flex-col gap-3">
+                            <input type="email" placeholder="Your email" class="w-full px-4 py-3 rounded-lg bg-white border border-transparent text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-secondary font-medium shadow-sm" required>
+                            <button type="submit" class="w-full bg-secondary text-white px-4 py-3 rounded-lg font-bold hover:bg-white hover:text-secondary transition shadow-sm">
+                                Subscribe
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="border-t border-white/20 pt-8 flex flex-col md:flex-row justify-between items-center text-base font-medium relative">
+                    <p class="mb-4 md:mb-0 text-mint">© 2026 GrowwRides. All rights reserved.</p>
+                    
+                    <div class="flex gap-6 lg:pr-16 w-full md:w-auto justify-end">
+                        <a href="#" class="text-mint hover:text-white transition">Privacy Policy</a>
+                        <a href="#" class="text-mint hover:text-white transition">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <button id="scroll-top" class="fixed bottom-6 right-6 md:bottom-8 md:right-8 w-10 h-10 md:w-12 md:h-12 bg-secondary text-white rounded-full shadow-lg hidden hover:bg-white hover:text-primary transition z-50">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // --- DYNAMIC DATA & LOGIC ---
+        const articlesData = [
+            {
+                id: 0,
+                category: "Guides",
+                title: "How to Stay Warm During Winter Camping",
+                desc: "Don't let the cold stop your adventure. Learn how our insulated vans and built-in diesel heaters keep you cozy when the snow falls.",
+                img: "Images/Zero Camping.jpg",
+                author: "Elena Rostova",
+                authorImg: "Images/Elena Rostova.jpg",
+                date: "May 10",
+                content: `
+                    <p class="text-xl md:text-2xl text-heading-theme font-bold leading-snug"><span class="text-5xl font-black text-secondary float-left mr-3 leading-none mt-1">W</span>inter camping is one of the most rewarding experiences you can have in a van, but only if you're prepared. Waking up to a fresh blanket of untouched snow is magical—shivering through the night is not.</p>
+                    <p>The key to winter vanlife is a combination of proper insulation, a reliable heat source, and the right gear. Most of our rental fleet comes equipped with Webasto or Espar diesel heaters that tap directly into the vehicle's fuel tank, providing dry, consistent heat all night long.</p>
+                    <h2 class="text-2xl md:text-3xl font-black text-heading-theme mt-12 mb-6 border-b-2 border-theme pb-2">Moisture is the Enemy</h2>
+                    <p>When it's cold outside and warm inside, condensation forms rapidly. If left unchecked, this turns into ice on your windows and dampness in your bedding. Always crack your roof vent slightly, even when the heater is running, to allow moisture to escape.</p>
+                `
+            },
+            {
+                id: 1,
+                category: "Vanlife Hacks",
+                title: "5 One-Pot Meals for the Camper Kitchen",
+                desc: "Save space and limit cleanup time with these delicious, nutrient-dense recipes designed specifically for cooking on a two-burner stove.",
+                img: "Images/Agile Campervan.jpg", 
+                author: "Sarah Jenkins",
+                authorImg: "Images/Sarah Jenkins.jpg",
+                date: "May 08",
+                content: `
+                    <p class="text-xl md:text-2xl text-heading-theme font-bold leading-snug"><span class="text-5xl font-black text-secondary float-left mr-3 leading-none mt-1">C</span>ooking in a campervan is all about efficiency. You have limited water, limited prep space, and limited fuel. That's why one-pot meals are the holy grail of van culinary arts.</p>
+                    <p>My go-to rule is to minimize the number of utensils and dishes dirtied during the process. The less time you spend doing dishes in your small sink, the more time you have to enjoy the sunset.</p>
+                    <h2 class="text-2xl md:text-3xl font-black text-heading-theme mt-12 mb-6 border-b-2 border-theme pb-2">The Ultimate Campfire Chili</h2>
+                    <p>This chili requires no chopping if you buy pre-diced onions, uses canned goods that don't need refrigeration, and cooks entirely in one cast-iron skillet or pot. It's hearty, warming, and perfect after a long day of hiking.</p>
+                `
+            },
+            {
+                id: 2,
+                category: "Stories",
+                title: "Taking Your Dog on a 2,000 Mile Journey",
+                desc: "From climate control to frequent pit stops. A firsthand account of making life on the road enjoyable for your furry best friend.",
+                img: "Images/National Park Explorer.jpg",
+                author: "David Chen",
+                authorImg: "Images/Marcus Thorne.jpg",
+                date: "May 02",
+                content: `
+                    <p class="text-xl md:text-2xl text-heading-theme font-bold leading-snug"><span class="text-5xl font-black text-secondary float-left mr-3 leading-none mt-1">T</span>raveling with a pet completely changes the dynamics of a road trip. It requires slower travel, more planning, and an acute awareness of the temperature inside your vehicle.</p>
+                    <p>When I took my golden retriever, Max, across the country, my biggest concern was keeping him cool while I ran into grocery stores. I invested in a remote temperature monitor that linked to my phone, giving me peace of mind while away from the van.</p>
+                    <h2 class="text-2xl md:text-3xl font-black text-heading-theme mt-12 mb-6 border-b-2 border-theme pb-2">Establishing a Routine</h2>
+                    <p>Dogs thrive on routine. Even though your location changes daily, try to feed and walk them at the exact same times you would at home. This drastically reduces their anxiety and helps them view the van as their safe space.</p>
+                `
+            },
+            {
+                id: 3,
+                category: "Gear Reviews",
+                title: "Top 3 Portable Solar Panels for Off-Grid Living",
+                desc: "We tested the market's leading foldable solar panels to see which ones actually charge your power station the fastest.",
+                img: "Images/top 3 .jpg",
+                author: "Marcus Thorne",
+                authorImg: "Images/Marcus Thorne.jpg",
+                date: "April 28",
+                content: `
+                    <p class="text-xl md:text-2xl text-heading-theme font-bold leading-snug"><span class="text-5xl font-black text-secondary float-left mr-3 leading-none mt-1">P</span>ower is freedom. When you're boondocking miles away from the nearest electrical hookup, your solar setup dictates how long you can stay off the grid.</p>
+                    <p>While roof-mounted panels are great, portable foldable panels offer a distinct advantage: you can park your van in the cool shade and stretch the panels out into the direct sun. We put three top brands to the test over a week in the Arizona desert.</p>
+                    <div class="bg-card-theme p-8 rounded-2xl border-l-4 border-secondary shadow-md my-10 relative overflow-hidden">
+                        <i class="fas fa-quote-left absolute top-4 right-4 text-6xl text-primary opacity-5"></i>
+                        <p class="text-xl text-heading-theme font-bold italic relative z-10 mb-2">"Wattage ratings are created in a perfect lab. Real-world output is usually 70-80% of what is advertised on the box."</p>
+                    </div>
+                `
+            },
+            {
+                id: 4,
+                category: "Destinations",
+                title: "Hidden Dispersed Camping Spots in Utah",
+                desc: "Skip the crowded national park campgrounds. Here are 5 jaw-dropping BLM sites where you won't see another soul.",
+                img: "Images/The Coastline Escape.jpg", 
+                author: "Elena Rostova",
+                authorImg: "Images/Elena Rostova.jpg",
+                date: "April 22",
+                content: `
+                    <p class="text-xl md:text-2xl text-heading-theme font-bold leading-snug"><span class="text-5xl font-black text-secondary float-left mr-3 leading-none mt-1">U</span>tah is the undisputed capital of dispersed camping in the United States. With millions of acres of BLM (Bureau of Land Management) land, the opportunities for free, stunning campsites are endless.</p>
+                    <p>However, the spots right outside Zion and Moab have become incredibly crowded. If you're willing to drive just an hour further down dirt roads, you can find the solitude that true vanlife promises.</p>
+                    <h2 class="text-2xl md:text-3xl font-black text-heading-theme mt-12 mb-6 border-b-2 border-theme pb-2">Valley of the Gods</h2>
+                    <p>Often referred to as a mini-Monument Valley, this area offers incredible towering sandstone formations right outside your van door. Best of all? It's completely free to camp here, provided you pack out everything you pack in.</p>
+                `
+            },
+            {
+                id: 5,
+                category: "Guides",
+                title: "How to Shower While Living in a Van",
+                desc: "Gym memberships, portable solar showers, and truck stops. A realistic breakdown of staying clean on the road.",
+                img: "Images/home1.jpg", 
+                author: "Sarah Jenkins",
+                authorImg: "Images/Sarah Jenkins.jpg",
+                date: "April 15",
+                content: `
+                    <p class="text-xl md:text-2xl text-heading-theme font-bold leading-snug"><span class="text-5xl font-black text-secondary float-left mr-3 leading-none mt-1">T</span>he number one question people ask when they find out you live in a van is: "Where do you shower?" It's a fair question, and the answer is usually a mix of several different methods.</p>
+                    <p>Unless you have a large RV with a dedicated wet bath, hygiene on the road requires creativity. Planet Fitness memberships are the holy grail for urban campers, offering clean, hot showers nationwide for about $25 a month.</p>
+                    <h2 class="text-2xl md:text-3xl font-black text-heading-theme mt-12 mb-6 border-b-2 border-theme pb-2">The Solar Shower Solution</h2>
+                    <p>When you're boondocking far from cities, a simple black PVC pipe mounted to your roof rack or a commercial bag-style solar shower works wonders. Leave it in the sun all day, and by 5 PM, you have perfectly warm water for a quick rinse.</p>
+                `
+            }
+        ];
+
+        // LOGIC TO LOAD DYNAMIC CONTENT BASED ON URL
+        document.addEventListener('DOMContentLoaded', () => {
+            // Get ID from URL, default to 0 if not found
+            const urlParams = new URLSearchParams(window.location.search);
+            let currentId = parseInt(urlParams.get('id'));
+            
+            if (isNaN(currentId) || currentId < 0 || currentId >= articlesData.length) {
+                currentId = 0; // Fallback to first article
+            }
+            
+            const article = articlesData[currentId];
+            
+            // Populate Hero Section
+            document.getElementById('hero-bg').src = article.img;
+            document.getElementById('hero-category').innerText = article.category;
+            document.getElementById('hero-title').innerText = article.title;
+            document.getElementById('hero-desc').innerText = article.desc;
+            document.getElementById('author-img').src = article.authorImg;
+            document.getElementById('author-name').innerText = article.author;
+            document.getElementById('article-date').innerHTML = `<i class="far fa-calendar-alt"></i> ${article.date} <span class="mx-1">•</span> <i class="far fa-clock"></i> 8 min read`;
+            
+            // Populate Content
+            document.getElementById('article-body').innerHTML = article.content;
+            
+            // Populate Tags & Bio
+            document.getElementById('dynamic-tag').innerText = `#${article.category.replace(/\s+/g, '')}`;
+            document.getElementById('bio-img').src = article.authorImg;
+            document.getElementById('bio-name').innerText = article.author;
+            document.getElementById('bio-link-name').innerText = article.author;
+
+            // Populate "Latest Articles / Read Next" (Get 3 other articles excluding the current one)
+            const relatedArticles = articlesData.filter(a => a.id !== currentId).slice(0, 3);
+            const relatedGrid = document.getElementById('related-articles-grid');
+            
+            relatedGrid.innerHTML = relatedArticles.map(rel => `
+                <div onclick="window.location.href='blogdetails.html?id=${rel.id}'" class="bg-card-theme rounded-3xl overflow-hidden border border-theme shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all group flex flex-col cursor-pointer">
+                    <div class="h-52 relative overflow-hidden">
+                        <img src="${rel.img}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="${rel.title}">
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-slate-900 shadow-sm">${rel.category}</div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-black text-secondary mb-3 transition-colors">${rel.title}</h3>
+                        <p class="text-body-theme text-sm font-medium mb-6 flex-grow line-clamp-2">${rel.desc}</p>
+                        
+                        <div class="flex items-center justify-between pt-4 mt-auto mb-5 border-t border-theme">
+                            <div class="flex items-center gap-3">
+                                <img src="${rel.authorImg}" alt="${rel.author}" class="w-8 h-8 rounded-full object-cover object-center">
+                                <span class="text-xs font-bold text-heading-theme">${rel.author}</span>
+                            </div>
+                            <span class="text-xs font-medium text-body-theme">${rel.date}</span>
+                        </div>
+                        
+                        <span class="w-full block text-center bg-theme-alt text-primary dark:text-secondary font-bold py-3 rounded-xl border border-theme group-hover:bg-primary group-hover:text-white dark:group-hover:bg-secondary transition-colors text-sm">
+                            View Details <i class="fas fa-arrow-right ml-1"></i>
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+        });
+
+        // --- THEME & RTL LOGIC ---
+        const desktopThemeToggleBtn = document.getElementById('desktop-theme-toggle-btn');
+        const desktopThemeIcon = document.getElementById('desktop-theme-icon');
+        const mobileThemeToggle = document.getElementById('mobile-theme-toggle');
+        const mobileThemeIcon = document.getElementById('mobile-theme-icon');
+        const htmlElement = document.documentElement;
+        const desktopRtlToggleBtn = document.getElementById('desktop-rtl-toggle-btn');
+        const mobileRtlToggle = document.getElementById('mobile-rtl-toggle');
+        
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        htmlElement.setAttribute('data-theme', currentTheme);
+        if (currentTheme === 'dark') {
+            htmlElement.classList.add('dark');
+            if (desktopThemeIcon) desktopThemeIcon.className = 'fas fa-sun';
+            if (mobileThemeIcon) mobileThemeIcon.className = 'fas fa-sun';
+        }
+
+        function toggleTheme() {
+            const isDark = htmlElement.getAttribute('data-theme') === 'dark';
+            const newTheme = isDark ? 'light' : 'dark';
+            htmlElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            if (newTheme === 'dark') { htmlElement.classList.add('dark'); } else { htmlElement.classList.remove('dark'); }
+            if (desktopThemeIcon) desktopThemeIcon.className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-circle-half-stroke';
+            if (mobileThemeIcon) mobileThemeIcon.className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-circle-half-stroke';
+        }
+
+        if (desktopThemeToggleBtn) desktopThemeToggleBtn.addEventListener('click', toggleTheme);
+        if (mobileThemeToggle) mobileThemeToggle.addEventListener('click', toggleTheme);
+        
+        const currentDir = localStorage.getItem('direction') || 'ltr';
+        htmlElement.setAttribute('dir', currentDir);
+        
+        function toggleRTL() {
+            const direction = htmlElement.getAttribute('dir') === 'rtl' ? 'ltr' : 'rtl';
+            htmlElement.setAttribute('dir', direction);
+            localStorage.setItem('direction', direction);
+        }
+        
+        if (desktopRtlToggleBtn) desktopRtlToggleBtn.addEventListener('click', toggleRTL);
+        if (mobileRtlToggle) mobileRtlToggle.addEventListener('click', toggleRTL);
+
+        // --- DROPDOWNS & MENU ---
+        function toggleDesktopDropdown(id) {
+            document.querySelectorAll('.dropdown').forEach(d => { if(d.id !== id) d.classList.remove('active'); });
+            document.getElementById(id).classList.toggle('active');
+        }
+        function toggleMobileDropdown(id) { document.getElementById(id).classList.toggle('active'); }
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.dropdown')) { document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('active')); }
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMobileMenu = document.getElementById('close-mobile-menu');
+
+        if(mobileMenuBtn) mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.add('active'));
+        if(closeMobileMenu) closeMobileMenu.addEventListener('click', () => mobileMenu.classList.remove('active'));
+
+        // --- SCROLL TOP BUTTON ---
+        const scrollTopBtn = document.getElementById('scroll-top');
+        window.addEventListener('scroll', () => { if(scrollTopBtn) scrollTopBtn.classList.toggle('hidden', window.scrollY <= 300); });
+        if(scrollTopBtn) scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        window.addEventListener('resize', () => { if(window.innerWidth >= 1280 && mobileMenu) mobileMenu.classList.remove('active'); });
+    </script>
+</body>
+</html>
